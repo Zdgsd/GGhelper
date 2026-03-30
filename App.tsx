@@ -7,6 +7,7 @@ import ExplorerView from './views/ExplorerView.tsx';
 import AlternativesView from './views/AlternativesView.tsx';
 import IdeaGeneratorView from './views/IdeaGeneratorView.tsx';
 import Header from './components/Header.tsx';
+import Login from './components/Login.tsx';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { mapColorNameToCss } from './services/stringUtils.ts';
@@ -84,6 +85,7 @@ const BoardsPanel: React.FC<{
 
 
 const App: React.FC = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [processedData, setProcessedData] = useState<ProcessedData | null>(null);
   const [dataStatus, setDataStatus] = useState<'loading' | 'local'>('loading');
   const [loadingMessage, setLoadingMessage] = useState('Loading Product Intelligence...');
@@ -362,6 +364,10 @@ const App: React.FC = () => {
     if (activeView === 'alternatives') return <AlternativesView {...commonProps} />;
     if (activeView === 'idea-generator') return <IdeaGeneratorView {...commonProps} onAddVirtualBoard={handleAddVirtualBoard} />;
   };
+  
+  if (!isAuthenticated) {
+    return <Login onLogin={() => setIsAuthenticated(true)} />;
+  }
   
   return (
     <div className="flex h-screen flex-col bg-surface-soft text-text-body font-sans overflow-hidden">

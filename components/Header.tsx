@@ -38,8 +38,8 @@ const Header: React.FC<HeaderProps> = ({ activeView, onNavigate, dataStatus, pro
     ];
 
     const baseNavItemClasses = "px-3 py-1.5 text-sm font-medium rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-white";
-    const activeNavItemClasses = "bg-primary-50 text-primary-700 shadow-sm";
-    const inactiveNavItemClasses = "text-text-muted hover:bg-slate-100 hover:text-text-body";
+    const activeNavItemClasses = "bg-primary/10 text-primary shadow-sm";
+    const inactiveNavItemClasses = "text-text-muted hover:bg-surface-muted hover:text-text-body";
 
     return (
         <header className="relative bg-surface p-3 border-b border-border-default shadow-sm flex items-center justify-between sticky top-0 z-20 h-16">
@@ -58,7 +58,7 @@ const Header: React.FC<HeaderProps> = ({ activeView, onNavigate, dataStatus, pro
             </div>
 
             {/* Center Section */}
-             <div className="absolute left-1/2 -translate-x-1/2 bg-white p-1 rounded-lg">
+             <div className="absolute left-1/2 -translate-x-1/2 bg-surface p-1 rounded-lg border border-border-default shadow-sm">
                 <nav className="flex space-x-1">
                      {navItems.map(item => (
                         <button

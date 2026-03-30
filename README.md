@@ -1,20 +1,17 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# GHelper Sales Assistant
 
-# Run and deploy your AI Studio app
+This is a consultative inside sales assistant application for product catalog management.
 
-This contains everything you need to run your app locally.
+## Deployment to Vercel
 
-View your app in AI Studio: https://ai.studio/apps/c254db3d-b845-4888-8e53-d1f5f904b8b4
+To deploy this application to Vercel, follow these steps:
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1.  **Connect your repository:** Link your GitHub, GitLab, or Bitbucket repository to Vercel.
+2.  **Configure Environment Variables:**
+    *   Navigate to your project in the Vercel Dashboard.
+    *   Go to **Settings** > **Environment Variables**.
+    *   Add the following variables:
+        *   `VITE_LOGIN_EMAIL`: Your desired login email (e.g., `sales@simplygoldstar.com`).
+        *   `VITE_LOGIN_PASSWORD`: Your desired login password (e.g., `BeS1SaL3sT3aM`).
+        *   `GEMINI_API_KEY`: Your Gemini API key for AI features.
+3.  **Deploy:** Click **Deploy**. Vercel will build the application and inject these environment variables at runtime.

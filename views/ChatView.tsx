@@ -315,7 +315,7 @@ const ChatView: React.FC<ChatViewProps> = ({ processedData, pricingMode, onAddTo
             {messages.length === 0 && !isResponding && (
             <div className="flex flex-col justify-center items-center h-full">
                     <div className="text-center max-w-2xl mx-auto">
-                        <div className="mx-auto h-16 w-16 bg-primary-100 rounded-full flex items-center justify-center">
+                        <div className="mx-auto h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center">
                             <svg className="h-10 w-10 text-primary-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                 <path d="M10 2a.75.75 0 01.75.75v.785c.943.14 1.84.448 2.673.913a.75.75 0 11-.71 1.295 5.496 5.496 0 00-4.826 0 .75.75 0 01-.71-1.295A6.995 6.995 0 019.25 3.535V2.75A.75.75 0 0110 2zM6.54 5.385a.75.75 0 10-.71 1.295A5.496 5.496 0 0110 8.5V11a.75.75 0 001.5 0V8.5a5.496 5.496 0 014.17-2.82.75.75 0 10-.71-1.295A6.995 6.995 0 0010 7V2.75a.75.75 0 00-1.5 0v4.25c-1.638 0-3.17.65-4.27 1.765a.75.75 0 101.06 1.06 4.01 4.01 0 013.21-1.235V11a.75.75 0 001.5 0V9.25a4.01 4.01 0 013.21 1.235.75.75 0 101.06-1.06A6.978 6.978 0 0011.5 7V3.535a6.995 6.995 0 00-4.96 1.85zM14 12a4 4 0 11-8 0 4 4 0 018 0z" />
                             </svg>
@@ -340,7 +340,7 @@ const ChatView: React.FC<ChatViewProps> = ({ processedData, pricingMode, onAddTo
             ))}
             </div>
         </div>
-        <div className="p-4 bg-white/80 backdrop-blur-sm border-t border-border-default">
+        <div className="p-4 bg-surface/80 backdrop-blur-sm border-t border-border-default">
             <div className="max-w-4xl mx-auto">
                 {messages.length < 2 && <ExamplePrompts onPromptClick={handlePromptClick} />}
                 <ChatInput onSendMessage={handleSendMessage} isLoading={isResponding} />

@@ -16,7 +16,7 @@ interface ChatMessageProps {
 const productMap = new Map<string, ProcessedProduct>();
 
 const LoadingIndicator: React.FC = () => (
-    <div className="thinking-dots text-slate-500">
+    <div className="thinking-dots text-text-muted">
         <span />
         <span />
         <span />
@@ -24,23 +24,23 @@ const LoadingIndicator: React.FC = () => (
 );
 
 const AiFailureMessage: React.FC<{ meta: { message: string } }> = ({ meta }) => (
-    <div className="bg-red-50 text-red-800 p-3 rounded-lg border border-red-200">
+    <div className="bg-destructive/10 text-destructive p-3 rounded-lg border border-destructive/20">
         <p className="text-sm whitespace-pre-wrap">{meta.message}</p>
     </div>
 );
 
 const AiListItem: React.FC<{ item: AiResponseItem, product?: ProcessedProduct, pricingMode: PricingMode, onAddToBoard: (product: ProcessedProduct) => void; }> = ({ item, product, pricingMode, onAddToBoard }) => {
     if (!product) {
-        return <div className="text-sm text-red-500 p-2">Error: Could not find product with SKU: {item.sku}</div>;
+        return <div className="text-sm text-destructive p-2">Error: Could not find product with SKU: {item.sku}</div>;
     }
     return (
-        <div className="border-b border-slate-200 last:border-b-0">
+        <div className="border-b border-border-default last:border-b-0">
             <ProductCard product={product} view="inline" pricingMode={pricingMode} onAddToBoard={onAddToBoard} onOpen={() => {}} />
-            <div className="mt-2 ml-4 pl-2 border-l-2 border-slate-200 mb-4">
-                <p className="text-sm text-slate-700 px-3">{item.summary}</p>
+            <div className="mt-2 ml-4 pl-2 border-l-2 border-border-default mb-4">
+                <p className="text-sm text-text-body px-3">{item.summary}</p>
                 {item.keySpecifications && item.keySpecifications.length > 0 && (
                      <div className="mt-2 px-3">
-                        <ul className="text-xs text-slate-500 space-y-1 list-disc list-inside">
+                        <ul className="text-xs text-text-muted space-y-1 list-disc list-inside">
                             {item.keySpecifications.map(spec => (
                                 <li key={spec.name}><span className="font-semibold">{spec.name}:</span> {String(spec.value)}</li>
                             ))}
@@ -55,14 +55,14 @@ const AiListItem: React.FC<{ item: AiResponseItem, product?: ProcessedProduct, p
 const AiVirtualBoardComponent: React.FC<{ board: AiVirtualBoard, productMap: Map<string, ProcessedProduct>, pricingMode: PricingMode, onAddToBoard: (product: ProcessedProduct) => void; }> = ({ board, productMap, pricingMode, onAddToBoard }) => (
     <div className="space-y-4">
         <div className="p-1">
-            <h2 className="text-xl font-bold font-display text-slate-800">{board.title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{board.creativeRationale}</p>
+            <h2 className="text-xl font-bold font-display text-text-heading">{board.title}</h2>
+            <p className="mt-1 text-sm text-text-body">{board.creativeRationale}</p>
         </div>
         <div className="space-y-6">
             {board.sections.map((section, index) => (
-                <div key={index} className="bg-slate-50/50 p-3 rounded-lg border">
-                    <h3 className="text-lg font-semibold font-display text-slate-700">{section.title}</h3>
-                    <p className="text-sm text-slate-500 italic mb-3">"{section.mapping}"</p>
+                <div key={index} className="bg-surface-soft p-3 rounded-lg border border-border-default">
+                    <h3 className="text-lg font-semibold font-display text-text-heading">{section.title}</h3>
+                    <p className="text-sm text-text-muted italic mb-3">"{section.mapping}"</p>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                          {section.skus.map(sku => {
                             const product = productMap.get(sku);
@@ -95,8 +95,8 @@ const ModelMessageContent: React.FC<Omit<ChatMessageProps, 'message' | 'isLoadin
         };
         
         return (
-            <div className="mt-3 pt-3 border-t border-slate-200">
-                <button onClick={handleAddBoard} className="w-full text-center px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 text-xs font-semibold rounded-md transition-colors">
+            <div className="mt-3 pt-3 border-t border-border-default">
+                <button onClick={handleAddBoard} className="w-full text-center px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold rounded-md transition-colors">
                     Add this Virtual Board to My Board ({skus.length} items)
                 </button>
             </div>
@@ -147,8 +147,8 @@ const ChatMessageComponent: React.FC<ChatMessageProps> = (props) => {
     return (
         <div className={`flex items-start space-x-3 max-w-full ${!isModel && 'flex-row-reverse space-x-reverse'}`}>
             {isModel && (
-                 <div className="flex-shrink-0 w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center shadow-sm border border-slate-300">
-                    <svg className="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                 <div className="flex-shrink-0 w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center shadow-sm border border-border-default">
+                    <svg className="h-5 w-5 text-text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M10 2a.75.75 0 01.75.75v.785c.943.14 1.84.448 2.673.913a.75.75 0 11-.71 1.295 5.496 5.496 0 00-4.826 0 .75.75 0 01-.71-1.295A6.995 6.995 0 019.25 3.535V2.75A.75.75 0 0110 2zM6.54 5.385a.75.75 0 10-.71 1.295A5.496 5.496 0 0110 8.5V11a.75.75 0 001.5 0V8.5a5.496 5.496 0 014.17-2.82.75.75 0 10-.71-1.295A6.995 6.995 0 0010 7V2.75a.75.75 0 00-1.5 0v4.25c-1.638 0-3.17.65-4.27 1.765a.75.75 0 101.06 1.06 4.01 4.01 0 013.21-1.235V11a.75.75 0 001.5 0V9.25a4.01 4.01 0 013.21 1.235.75.75 0 101.06-1.06A6.978 6.978 0 0011.5 7V3.535a6.995 6.995 0 00-4.96 1.85zM14 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                 </div>

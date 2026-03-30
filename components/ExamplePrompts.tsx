@@ -17,7 +17,7 @@ const ExamplePrompts: React.FC<ExamplePromptsProps> = ({ onPromptClick }) => {
   if (!isOpen) {
     return (
         <div className="flex justify-center pb-2">
-            <button onClick={() => setIsOpen(true)} className="px-3 py-1 text-xs text-slate-500 bg-white hover:bg-slate-100 border border-slate-200 rounded-full transition-colors">
+            <button onClick={() => setIsOpen(true)} className="px-3 py-1 text-xs text-text-muted bg-surface hover:bg-surface-muted border border-border-default rounded-full transition-colors">
                 Show Suggestions
             </button>
         </div>
@@ -27,8 +27,8 @@ const ExamplePrompts: React.FC<ExamplePromptsProps> = ({ onPromptClick }) => {
   return (
     <div className="pb-3">
       <div className="flex justify-between items-center mb-2">
-        <h3 className="text-sm font-semibold text-slate-500 font-display">Quick Suggestions</h3>
-        <button onClick={() => setIsOpen(false)} className="text-slate-400 hover:text-slate-600" aria-label="Hide suggestions">
+        <h3 className="text-sm font-semibold text-text-muted font-display">Quick Suggestions</h3>
+        <button onClick={() => setIsOpen(false)} className="text-text-muted hover:text-text-body" aria-label="Hide suggestions">
              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
             </svg>
@@ -39,7 +39,7 @@ const ExamplePrompts: React.FC<ExamplePromptsProps> = ({ onPromptClick }) => {
           <button
             key={prompt}
             onClick={() => onPromptClick(prompt)}
-            className="p-2 text-center text-xs bg-white border border-slate-200 hover:bg-primary-50 hover:border-primary-300 rounded-md text-slate-600 hover:text-slate-800 transition-all duration-150 shadow-sm"
+            className="p-2 text-center text-xs bg-surface border border-border-default hover:bg-primary/10 hover:border-primary/30 rounded-md text-text-body hover:text-text-heading transition-all duration-150 shadow-sm"
           >
             {prompt}
           </button>
