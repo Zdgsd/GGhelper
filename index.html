@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%2310B981%22>g</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GHelper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                DEFAULT: '#10B981',
+                '50': '#F0FDF4',
+                '100': '#DCFCE7',
+                '200': '#BBF7D0',
+                '300': '#86EFAC',
+                '400': '#4ADE80',
+                '500': '#22C55E',
+                '600': '#16A34A',
+                '700': '#15803D',
+                '800': '#166534',
+                '900': '#14532D',
+              },
+              slate: {
+                '50': '#F8FAFC',
+                '100': '#F1F5F9',
+                '200': '#E2E8F0',
+                '300': '#CBD5E1',
+                '400': '#94A3B8',
+                '500': '#64748B',
+                '600': '#475569',
+                '700': '#334155',
+                '800': '#1E293B',
+                '900': '#0F172A',
+              },
+              // Design System Tokens
+              surface: '#FFFFFF',
+              'surface-soft': '#F8FAFC', // slate-50
+              'surface-muted': '#F1F5F9', // slate-100
+              'border-default': '#E2E8F0', // slate-200
+              'text-body': '#334155', // slate-700
+              'text-muted': '#64748B', // slate-500
+              'text-heading': '#1E293B', // slate-800
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+
+      /* AI Typing animation */
+      .thinking-dots span {
+        animation: thinking-bubble .8s infinite;
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: currentColor;
+        margin: 0 1px;
+      }
+      .thinking-dots span:nth-child(2) { animation-delay: .1s; }
+      .thinking-dots span:nth-child(3) { animation-delay: .2s; }
+      @keyframes thinking-bubble {
+        0%, 100% { transform: translateY(0); opacity: 0.3; }
+        50% { transform: translateY(-4px); opacity: 1; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@^0.14.0",
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "ajv": "https://esm.sh/ajv@8.16.0",
+    "webworker": "https://aistudiocdn.com/webworker@^0.8.4",
+    "jspdf": "https://esm.sh/jspdf@2.5.1",
+    "html2canvas": "https://esm.sh/html2canvas@1.4.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-surface-soft text-text-body font-sans">
+    <div id="loader" class="fixed inset-0 bg-surface-soft z-50 flex flex-col items-center justify-center text-text-heading">
+        <svg class="h-12 w-12 text-primary-500 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <p class="mt-4 text-lg font-display font-semibold">Preparing your product smarts...</p>
+        <p class="text-sm text-text-muted">Please wait a moment.</p>
+    </div>
+    <div id="root" class="h-screen"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
