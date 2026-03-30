@@ -290,16 +290,11 @@ const App: React.FC = () => {
 
   useEffect(() => {
     let worker: Worker | null = null;
-    let objectUrl: string | null = null;
 
     const setupWorker = async () => {
       try {
-        const response = await fetch('./processing.worker.ts');
-        if (!response.ok) throw new Error(`Failed to fetch worker script: ${response.statusText}`);
-        const workerScript = await response.text();
-        const blob = new Blob([workerScript], { type: 'application/javascript' });
-        objectUrl = URL.createObjectURL(blob);
-        worker = new Worker(objectUrl);
+        // Use Vite's worker import syntax for bundling
+        worker = new Worker(new URL('./processing.worker.ts', import.meta.url), { type: 'module' });
 
         worker.onmessage = (e: MessageEvent<{ type: string; data?: ProcessedData; message?: string; error?: string }>) => {
           const { type, data, message, error } = e.data;
@@ -347,7 +342,6 @@ const App: React.FC = () => {
     setupWorker();
     return () => {
       worker?.terminate();
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, []);
 
